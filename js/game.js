@@ -728,7 +728,11 @@
     const dpr = window.devicePixelRatio || 1;
     const aw = r.width - 28, ah = r.height - 28; // 余白と枠の分を引く
     let k = Math.max(1, Math.floor(Math.min((aw * dpr) / W, (ah * dpr) / H)));
-    if (k >= K) k = Math.floor(k / K) * K; // 内部解像度の整数倍にして、ドットの太さを揃える
+    // 内部解像度の整数倍にして、ドットの太さを揃える。それで画面が2割以上小さくなる端末では、
+    // 大きさを優先し、なめらかに拡大する（粗いままの拡大だとスクロール時にチラつくため）
+    const snapped = Math.floor(k / K) * K, smooth = snapped < k * 0.8;
+    if (!smooth) k = snapped;
+    canvas.style.imageRendering = smooth ? "auto" : "";
     canvas.style.width = (W * k) / dpr + "px";
     canvas.style.height = (H * k) / dpr + "px";
   }

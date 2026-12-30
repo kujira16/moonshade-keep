@@ -1,0 +1,102 @@
+{
+  "_help": "差し替えたいスプライト名: 1フレームの横幅(px) を書き、assets/<名前>.png を置く。例: \"skeleton\": 16",
+  "renderScale": 2,
+  "sprites": {
+    "player_idle": {
+      "w": 32,
+      "scale": 2
+    },
+    "player_walk": {
+      "w": 32,
+      "scale": 2
+    },
+    "player_jump": {
+      "w": 32,
+      "scale": 2
+    },
+    "player_attack": {
+      "w": 32,
+      "scale": 2
+    },
+    "player_attack_air": {
+      "w": 32,
+      "scale": 2
+    },
+    "bat": {
+      "w": 32,
+      "scale": 2
+    },
+    "bat_hang": {
+      "w": 32,
+      "scale": 2
+    },
+    "skeleton": {
+      "w": 32,
+      "scale": 2
+    },
+    "ghost": {
+      "w": 32,
+      "scale": 2
+    },
+    "boss_skull": {
+      "w": 32,
+      "scale": 2
+    },
+    "boss_wing": {
+      "w": 32,
+      "scale": 2
+    },
+    "candle": {
+      "w": 16,
+      "scale": 2
+    },
+    "heart": {
+      "w": 16,
+      "scale": 2
+    },
+    "gem": {
+      "w": 16,
+      "scale": 2
+    },
+    "bone": {
+      "w": 16,
+      "scale": 2
+    },
+    "fireball": {
+      "w": 16,
+      "scale": 2
+    },
+    "orb": {
+      "w": 16,
+      "scale": 2
+    },
+    "t_brick": {
+      "w": 32,
+      "scale": 2
+    },
+    "t_brick_top": {
+      "w": 32,
+      "scale": 2
+    },
+    "t_ledge": {
+      "w": 32,
+      "scale": 2
+    },
+    "t_spikes": {
+      "w": 32,
+      "scale": 2
+    },
+    "t_back": {
+      "w": 32,
+      "scale": 2
+    },
+    "t_pillar": {
+      "w": 32,
+      "scale": 2
+    },
+    "t_window": {
+      "w": 32,
+      "scale": 2
+    }
+  }
+}
