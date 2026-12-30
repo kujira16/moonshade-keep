@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>MOONSHADE KEEP 月影の城</title>
 <meta name="theme-color" content="#0f380f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,6 +22,7 @@
   canvas { box-sizing:content-box; image-rendering:pixelated; image-rendering:crisp-edges; background:var(--d); border:4px solid #1c2c1c; border-radius:4px; box-shadow:0 0 0 2px #000, 0 8px 30px #0008; }
   #bar { position:fixed; top:calc(6px + env(safe-area-inset-top)); right:calc(8px + env(safe-area-inset-right)); display:flex; gap:6px; z-index:5; }
   #bar button { background:#1c2c1c; color:var(--l); border:1px solid var(--m); border-radius:6px; padding:4px 10px; font-size:12px; }
+  #ver { font-size:11px; opacity:.6; align-self:center; }
   #help { position:fixed; bottom:6px; left:0; right:0; text-align:center; font-size:12px; opacity:.6; }
   #pad { display:none; }
   body.touch #help { display:none; }
@@ -61,7 +62,7 @@
     <div class="btn" id="bStart" data-btn="start">START</div>
   </div>
 </div>
-<div id="bar"><button id="install" hidden>インストール</button><button id="fs">全画面</button></div>
+<div id="bar"><span id="ver">v9</span><button id="install" hidden>インストール</button><button id="fs">全画面</button></div>
 <div id="help">←→ 移動 ／ Z・Space ジャンプ ／ X 攻撃 ／ Enter スタート・ポーズ ／ P 色変更 ／ M 音ON/OFF ／ ゲームパッド対応</div>
 <script src="js/sprites.js"></script>
 <script src="js/audio.js"></script>

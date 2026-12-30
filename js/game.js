@@ -79,10 +79,26 @@
   // iOS は user-scalable=no を無視して、素早い2回タップやピンチで画面を拡大する。
   // ブラウザ標準のタッチ動作を止めて防ぐ（ゲームの入力は pointer イベントなので影響しない）
   const isUi = (e) => e.target.closest && e.target.closest("button, a");
-  document.addEventListener("touchstart", (e) => { if (!isUi(e) && e.cancelable) e.preventDefault(); }, { passive: false });
-  document.addEventListener("touchend", (e) => { Sound.unlock(); if (!isUi(e) && e.cancelable) e.preventDefault(); }, { passive: false });
-  document.addEventListener("touchmove", (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
-  for (const n of ["gesturestart", "gesturechange", "dblclick"]) document.addEventListener(n, (e) => e.preventDefault(), { passive: false });
+  const zoomed = () => window.visualViewport && visualViewport.scale > 1.01;
+  const block = (e) => {
+    if (e.type === "touchend") Sound.unlock();
+    // 万一拡大してしまったときは、2本指で戻せるように止めない
+    if (e.cancelable && !isUi(e) && !(zoomed() && e.touches && e.touches.length > 1)) e.preventDefault();
+  };
+  const opt = { passive: false, capture: true };
+  for (const n of ["touchstart", "touchmove", "touchend", "dblclick"]) document.addEventListener(n, block, opt);
+  for (const n of ["gesturestart", "gesturechange"]) document.addEventListener(n, (e) => { if (!zoomed()) e.preventDefault(); }, opt);
+  // それでも拡大されたら、viewport を設定し直して等倍に戻す
+  const vp = document.querySelector("meta[name=viewport]"), vpBase = vp.content;
+  let vpTimer = 0;
+  if (window.visualViewport) visualViewport.addEventListener("resize", () => {
+    if (!zoomed()) return;
+    clearTimeout(vpTimer);
+    vpTimer = setTimeout(() => {
+      vp.content = vpBase.replace("maximum-scale=1", "maximum-scale=1.001");
+      setTimeout(() => { vp.content = vpBase; }, 50);
+    }, 150);
+  });
   canvas.addEventListener("pointerdown", () => { Sound.unlock(); if (state === "title" || state === "over" || state === "clear") keyHeld.start = 1, setTimeout(() => keyHeld.start = 0, 80); });
 
   function pollInput() {
