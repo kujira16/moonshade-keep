@@ -76,6 +76,13 @@
     pad.addEventListener("pointercancel", up);
     pad.addEventListener("contextmenu", (e) => e.preventDefault());
   }
+  // iOS は user-scalable=no を無視して、素早い2回タップやピンチで画面を拡大する。
+  // ブラウザ標準のタッチ動作を止めて防ぐ（ゲームの入力は pointer イベントなので影響しない）
+  const isUi = (e) => e.target.closest && e.target.closest("button, a");
+  document.addEventListener("touchstart", (e) => { if (!isUi(e) && e.cancelable) e.preventDefault(); }, { passive: false });
+  document.addEventListener("touchend", (e) => { Sound.unlock(); if (!isUi(e) && e.cancelable) e.preventDefault(); }, { passive: false });
+  document.addEventListener("touchmove", (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+  for (const n of ["gesturestart", "gesturechange", "dblclick"]) document.addEventListener(n, (e) => e.preventDefault(), { passive: false });
   canvas.addEventListener("pointerdown", () => { Sound.unlock(); if (state === "title" || state === "over" || state === "clear") keyHeld.start = 1, setTimeout(() => keyHeld.start = 0, 80); });
 
   function pollInput() {
