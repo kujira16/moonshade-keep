@@ -565,6 +565,68 @@
   })();
   const STARS = Array.from({ length: 28 }, (_, i) => [(i * 53) % 220, 4 + ((i * 29) % 70)]);
 
+  // HD の背景は 1/3 ドット単位の整数で塗り、輪郭の中間色を防ぐ。
+  function drawLandscape(mx, my, oy, P) {
+    ctx.save();
+    ctx.translate(0, oy);
+    ctx.scale(1 / 3, 1 / 3);
+    function disk(x, y, radius, shade) {
+      ctx.fillStyle = P[shade];
+      for (let dy = -radius; dy <= radius; dy++) {
+        const half = Math.floor(Math.sqrt(radius * radius - dy * dy));
+        ctx.fillRect(x - half, y + dy, 2 * half + 1, 1);
+      }
+    }
+    const xMoon = mx * 3, yMoon = (my - oy) * 3;
+    disk(xMoon, yMoon, 36, 1);
+    disk(xMoon - 2, yMoon - 2, 33, 0);
+    for (const [x, y, r] of [[-13, -9, 6], [-4, -15, 3], [13, 8, 5], [-5, 20, 4], [9, 15, 2]]) {
+      disk(xMoon + x, yMoon + y, r, 1);
+      disk(xMoon + x + 1, yMoon + y + 2, r - 1, 0);
+    }
+
+    const far = Math.floor(cam * 0.3 * 3);
+    ctx.fillStyle = P[2];
+    for (let x = 0; x < W * 3; x++) {
+      const wx = (x + far) % (320 * 3), i = Math.floor(wx / 3);
+      const h = SKY[i], slope = SKY[(i + 1) % 320] - h;
+      // Only interpolate sloped roofs. Keep tower walls vertical.
+      const roof = Math.round(3 * h + (Math.abs(slope) <= 3 ? slope * (wx % 3) : 0));
+      ctx.fillRect(x, roof, 1, 384 - roof);
+    }
+    for (let i = 0; i < 320; i++) {
+      if (SKY[i] >= 80 || SKY[i] >= SKY[(i + 319) % 320] || SKY[i] >= SKY[(i + 1) % 320]) continue;
+      const x = ((i * 3 - far + 12) % 960 + 960) % 960 - 12;
+      if (x > W * 3 + 12) continue;
+      const y = Math.round(SKY[i] * 3);
+      ctx.fillStyle = P[2];
+      ctx.fillRect(x, y - 6, 1, 8);
+      ctx.fillRect(x - 5, y - 5, 5, 2);
+      ctx.fillStyle = P[3];
+      ctx.fillRect(x - 10, y + 31, 21, 2);
+      for (const dx of [-6, 0, 6]) {
+        ctx.fillStyle = P[3];
+        ctx.fillRect(x + dx - 2, y + 37, 5, 10);
+        ctx.fillStyle = P[1];
+        ctx.fillRect(x + dx - 1, y + 38, 2, 7);
+        ctx.fillRect(x + dx, y + 37, 1, 1);
+      }
+    }
+
+    ctx.fillStyle = P[3];
+    const near = Math.floor(cam * 0.6 * 3);
+    for (let i = Math.floor(near / 23) - 1; i < (near + W * 3) / 23 + 1; i++) {
+      const x = i * 23 - near, y = 321 + Math.round(11 * Math.sin(i * 0.83));
+      ctx.fillRect(x - 12, y, 25, 100);
+      const height = 28 + Math.round(14 * Math.sin(i * 3.7));
+      for (let row = 0; row < height + 16; row++) {
+        const span = Math.floor(row * 0.22 + (row % 10) * 0.53);
+        ctx.fillRect(x - span, y - height + row, 2 * span + 1, 1);
+      }
+    }
+    ctx.restore();
+  }
+
   function drawBackdrop(oy) {
     const P = pal();
     ctx.fillStyle = P[3]; ctx.fillRect(0, oy, W, 128);
@@ -572,6 +634,7 @@
     for (const [sx, sy] of STARS) { const x = ((sx - Math.floor(cam * 0.03)) % 220 + 220) % 220; if (x < W && (frame + sx) % 140 > 4) ctx.fillRect(x, oy + sy, 1, 1); }
     // 月
     const mx = 118 - Math.floor(cam * 0.04), my = oy + 26;
+    if (K === 3) return drawLandscape(mx, my, oy, P);
     ctx.fillStyle = P[0];
     for (let y = -12; y <= 12; y++) { const w = Math.floor(Math.sqrt(144 - y * y)); ctx.fillRect(mx - w, my + y, w * 2, 1); }
     ctx.fillStyle = P[1];
@@ -660,6 +723,42 @@
     ctx.restore();
   }
 
+  function drawChain(hx, hy, face, attack, P) {
+    ctx.save();
+    ctx.translate(Math.round(hx * 3) / 3, Math.round(hy * 3) / 3);
+    ctx.scale(face / 3, 1 / 3);
+    function link(x, y, join) {
+      ctx.fillStyle = P[3];
+      ctx.fillRect(x + 1, y, 6, 6);
+      ctx.fillRect(x, y + 1, 8, 4);
+      ctx.fillStyle = P[0];
+      ctx.fillRect(x + 1, y, 6, 1);
+      ctx.fillRect(x, y + 1, 2, 4);
+      ctx.fillRect(x + 6, y + 1, 2, 4);
+      ctx.fillStyle = P[1];
+      ctx.fillRect(x + 1, y + 5, 6, 1);
+      if (join) ctx.fillRect(x + 5, y + 2, 6, 2);
+    }
+    if (attack < 6) {
+      for (let i = 0; i < 4; i++) link(-12 - i * 6, -9 - i * 6, false);
+    } else {
+      const extended = attack < 15, y = extended ? -3 : 6;
+      const length = extended ? 72 : 36;
+      for (let x = 0; x < length; x += 9) link(x, y, extended || x + 9 < length);
+      if (extended) {
+        ctx.fillStyle = P[3];
+        ctx.fillRect(length, y - 1, 9, 8);
+        ctx.fillStyle = P[1];
+        ctx.fillRect(length + 3, y - 3, 3, 12);
+        ctx.fillRect(length + 1, y - 1, 7, 8);
+        ctx.fillStyle = P[0];
+        ctx.fillRect(length + 2, y, 3, 3);
+        ctx.fillRect(length, y + 2, 9, 2);
+      }
+    }
+    ctx.restore();
+  }
+
   function drawPlayer() {
     const p = player;
     if (p.inv > 0 && !p.dead && frame % 4 < 2) return;
@@ -670,9 +769,10 @@
     else if (!p.onGround) name = "player_jump";
     else if (Math.abs(p.vx) > 0.1) { name = "player_walk"; f = Math.floor(p.anim / 8); }
     spr(name, f, sx, sy, flip);
-    // ムチ（鎖を点で描く）
+    // ムチ
     if (p.atk) {
       const P = pal(), hx = p.x + 4 + p.face * 7, hy = p.y + 6;
+      if (K === 3) return drawChain(hx, hy, p.face, p.atk, P);
       ctx.fillStyle = P[0];
       if (p.atk < 6) {
         for (let i = 0; i < 4; i++) ctx.fillRect(hx - p.face * (4 + i * 2), hy - 3 - i * 2, 2, 2);
@@ -704,12 +804,24 @@
     drawBackdrop(HUD - 8);
     const P = pal();
     ctx.fillStyle = P[3]; ctx.fillRect(0, 0, W, 10); ctx.fillRect(0, 134, W, 10);
+    function titleText(label, y, shade, size = 1) {
+      // 月や屋根と重なっても文字が読めるようにする。
+      if (K === 3) {
+        for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+          ctx.save();
+          ctx.translate(dx / K, dy / K);
+          textC(label, y, 3, size);
+          ctx.restore();
+        }
+      }
+      textC(label, y, shade, size);
+    }
     textC("MOONSHADE", 29, 3, 3); textC("KEEP", 49, 3, 3);
-    textC("MOONSHADE", 28, 0, 3);
-    textC("KEEP", 48, 1, 3);
-    textC("- STAGE 1 PROTOTYPE -", 70, 1);
-    if (Math.floor(stateT / 30) % 2 === 0) textC(isTouch ? "TAP START" : "PRESS ENTER", 92, 0);
-    textC(isTouch ? "A:JUMP  B:WHIP" : "Z:JUMP  X:WHIP  M:SOUND", 110, 1);
+    titleText("MOONSHADE", 28, 0, 3);
+    titleText("KEEP", 48, 1, 3);
+    titleText("- STAGE 1 PROTOTYPE -", 70, 1);
+    if (Math.floor(stateT / 30) % 2 === 0) titleText(isTouch ? "TAP START" : "PRESS ENTER", 92, 0);
+    titleText(isTouch ? "A:JUMP  B:WHIP" : "Z:JUMP  X:WHIP  M:SOUND", 110, 1);
     textC("HI " + pad0(hiscore, 6), 136, 1);
     textC(isTouch ? "SELECT:COLOR" : "P:COLOR", 120, 2);
   }
