@@ -1,0 +1,175 @@
+{
+  "template": "Redraw this exact pixel-art sprite at three times the detail. Keep the same pose, the same silhouette, the same proportions and the same position in the frame. Do not redesign it, do not add new objects. Replace the blocky stair-steps with clean pixel curves and add small interior details: {detail} Strict pixel art: every logical pixel is one solid {cell}x{cell} px square aligned to the grid of the input image. Use only these flat colors: white #ffffff, light gray #aaaaaa, dark gray #555555, black #000000, and pure magenta #ff00ff for the empty background. No anti-aliasing, no gradients, no dithering, no noise, no text, no shadow on the ground. Square 1024x1024. ONE frame. Preserve margins precisely.",
+  "with_reference": "Edit FIRST image only. Second is style reference only, use the pose, motion, proportions and silhouette from FIRST.",
+  "frames": {
+    "bat_0": {
+      "cell": 20,
+      "detail": "Very small front view bat, white head, tiny teeth, pointed ears, wing bones, membrane notches. Keep thin ascending gray wings. Confine to y272..752."
+    },
+    "bat_1": {
+      "cell": 20,
+      "detail": "A bat with white face and fangs, folded-down sweep of wings. Gray membranes and bones must point DOWNWARD to both bottom outer corners of y=752 as shown by FIRST input.",
+      "reference": "bat_0"
+    },
+    "bat_hang_0": {
+      "cell": 20,
+      "detail": "Tiny upside down bat, folded gray wings on both sides of white body. Small ears, fangs and folded wing bones. Keep entire shape within x332..692, y272..752."
+    },
+    "bone_0": {
+      "cell": 40,
+      "detail": "White chunky short bone diagonal NW to SE, paired knobby ends and slim gray rim below. Keep exact size and angle."
+    },
+    "bone_1": {
+      "cell": 40,
+      "detail": "Small bone at diagonal from lower LEFT to upper RIGHT, rounded knobby ends and soft gray underedge.",
+      "reference": "bone_0"
+    },
+    "boss_skull_0": {
+      "cell": 20,
+      "detail": "Large symmetric white frontal skull boss. Paired small fractures on cranium, cheek hollows, two rows of individual teeth. Keep huge eye sockets, same highlights and exact front symmetry."
+    },
+    "boss_wing_0": {
+      "cell": 20,
+      "detail": "Single detached right bat wing. Angular bone joints, torn membrane. Root at lower left and tip upper right. Black membrane, pale top edge, dangling ribs."
+    },
+    "boss_wing_1": {
+      "cell": 20,
+      "detail": "Detached right bat wing tilted DOWN. Gray bony joints and tattered black membrane, root at top left pointing to bottom right. Precisely reflect earlier frame vertically.",
+      "reference": "boss_wing_0"
+    },
+    "candle_0": {
+      "cell": 21,
+      "detail": "Slim candle. Two layers in flame leaning LEFT, wick, dripping white wax, small dark pedestal with glint across rim. Keep exact height, narrow width and location."
+    },
+    "candle_1": {
+      "cell": 21,
+      "detail": "Candle flame tilts RIGHT, two layers at wick, wax drips and pedestal rim.",
+      "reference": "candle_0"
+    },
+    "fireball_0": {
+      "cell": 40,
+      "detail": "Round luminous projectile with a thick pure white outer circle, light gray body, dark small center and upper left reflection. No tail."
+    },
+    "fireball_1": {
+      "cell": 40,
+      "detail": "Round fireball hollow with central MAGENTA hole and disconnected white outer sparks as in FIRST reference. Light and dark concentric rings.",
+      "reference": "fireball_0"
+    },
+    "gem_0": {
+      "cell": 40,
+      "detail": "Tiny diamond-shaped gem with white outer rim. Preserve diamond silhouette and center at x452 y452. Cut facets and bright upper left reflection."
+    },
+    "ghost_0": {
+      "cell": 20,
+      "detail": "Simple round pale gray ghost, glints deep in eye sockets, small open smile, gentle fabric folds and wave of ragged dark gray hem."
+    },
+    "ghost_1": {
+      "cell": 20,
+      "detail": "Rounded light silver ghost, eye glints, open frown, long flowing tattered hem with inverted alternating folds, match FIRST image.",
+      "reference": "ghost_0"
+    },
+    "heart_0": {
+      "cell": 40,
+      "detail": "Small shiny white heart with light gray edging and an upper-left reflective arc, lower right facets. Center x452 y452."
+    },
+    "orb_0": {
+      "cell": 40,
+      "detail": "Round luminous orb with white rim, silver ring and white shining central cross. Rounded upper left reflection."
+    },
+    "orb_1": {
+      "cell": 40,
+      "detail": "Glowing white annulus and medium silver cross shaped center, gray outer rim highlights. Preserve phase of FIRST orb.",
+      "reference": "orb_0"
+    },
+    "player_attack_0": {
+      "cell": 20,
+      "detail": "A right-facing tiny traveler with black low wide-brimmed hat with light gray upper/forward edge and band, one black 2x3 eye with white glint, simple bright profile with tiny nose and chin, white trailing scarf with folds fluttering LEFT, light grey jacket seam and buckle on black belt, gloved fingers, dark legs with light grey front edges, cuffed boots and heels. Preserve hand and foot positions. Keep the same simple doll proportions and directions. Light from upper left, single pixel black outer contour. Punching right. Outstretched horizontal white arm to extreme right edge at midheight, fist x=960 y=535.",
+      "reference": "player_idle_0"
+    },
+    "player_attack_air_0": {
+      "cell": 20,
+      "detail": "A right-facing tiny traveler with black low wide-brimmed hat with light gray upper/forward edge and band, one black 2x3 eye with white glint, simple bright profile with tiny nose and chin, white trailing scarf with folds fluttering LEFT, light grey jacket seam and buckle on black belt, gloved fingers, dark legs with light grey front edges, cuffed boots and heels. Preserve hand and foot positions. Keep the same simple doll proportions and directions. Light from upper left, single pixel black outer contour. Jumping, bent left leg. Outstretched horizontal white arm to extreme right edge at midheight.",
+      "reference": "player_idle_0"
+    },
+    "player_idle_0": {
+      "cell": 20,
+      "detail": "A right-facing tiny traveler with black low wide-brimmed hat with light gray upper/forward edge and band, one black 2x3 eye with white glint, simple bright profile with tiny nose and chin, white trailing scarf with folds fluttering LEFT, light grey jacket seam and buckle on black belt, gloved fingers, dark legs with light grey front edges, cuffed boots and heels. Preserve hand and foot positions. Keep the same simple doll proportions and directions. Light from upper left, single pixel black outer contour."
+    },
+    "player_jump_0": {
+      "cell": 20,
+      "detail": "A right-facing tiny traveler with black low wide-brimmed hat with light gray upper/forward edge and band, one black 2x3 eye with white glint, simple bright profile with tiny nose and chin, white trailing scarf with folds fluttering LEFT, light grey jacket seam and buckle on black belt, gloved fingers, dark legs with light grey front edges, cuffed boots and heels. Preserve hand and foot positions. Keep the same simple doll proportions and directions. Light from upper left, single pixel black outer contour. Jumping, knees bent and left foot tucked toward left.",
+      "reference": "player_idle_0"
+    },
+    "player_walk_0": {
+      "cell": 20,
+      "detail": "A right-facing tiny traveler with black low wide-brimmed hat with light gray upper/forward edge and band, one black 2x3 eye with white glint, simple bright profile with tiny nose and chin, white trailing scarf with folds fluttering LEFT, light grey jacket seam and buckle on black belt, gloved fingers, dark legs with light grey front edges, cuffed boots and heels. Preserve hand and foot positions. Keep the same simple doll proportions and directions. Light from upper left, single pixel black outer contour. Walking feet spread in a long stride.",
+      "reference": "player_idle_0"
+    },
+    "player_walk_1": {
+      "cell": 20,
+      "detail": "A right-facing tiny traveler with black low wide-brimmed hat with light gray upper/forward edge and band, one black 2x3 eye with white glint, simple bright profile with tiny nose and chin, white trailing scarf with folds fluttering LEFT, light grey jacket seam and buckle on black belt, gloved fingers, dark legs with light grey front edges, cuffed boots and heels. Preserve hand and foot positions. Keep the same simple doll proportions and directions. Light from upper left, single pixel black outer contour. Legs directly down from hips, medium stance.",
+      "reference": "player_walk_0"
+    },
+    "player_walk_2": {
+      "cell": 20,
+      "detail": "A right-facing tiny traveler with black low wide-brimmed hat with light gray upper/forward edge and band, one black 2x3 eye with white glint, simple bright profile with tiny nose and chin, white trailing scarf with folds fluttering LEFT, light grey jacket seam and buckle on black belt, gloved fingers, dark legs with light grey front edges, cuffed boots and heels. Preserve hand and foot positions. Keep the same simple doll proportions and directions. Light from upper left, single pixel black outer contour. Legs CLOSE TOGETHER and crossing, feet touching, narrow stride.",
+      "reference": "player_walk_0"
+    },
+    "player_walk_3": {
+      "cell": 20,
+      "detail": "A right-facing tiny traveler with black low wide-brimmed hat with light gray upper/forward edge and band, one black 2x3 eye with white glint, simple bright profile with tiny nose and chin, white trailing scarf with folds fluttering LEFT, light grey jacket seam and buckle on black belt, gloved fingers, dark legs with light grey front edges, cuffed boots and heels. Preserve hand and foot positions. Keep the same simple doll proportions and directions. Light from upper left, single pixel black outer contour. Straight legs directly below hips, mid step, flutter scarf tail.",
+      "reference": "player_walk_0"
+    },
+    "skeleton_0": {
+      "cell": 20,
+      "detail": "Extremely thin white walking skeleton, rounded eye sockets, nostril, teeth, three ribs and elbow and knee joints. Short arms, legs in same stride. Preserve fine white line weights."
+    },
+    "skeleton_1": {
+      "cell": 20,
+      "detail": "Thin white skeleton with big skull, nose, rounded sockets and teeth. Three visible ribs, compact solid thick WHITE bones with elbows, knee joints. In this frame legs are parallel vertical sticks, feet side by side.",
+      "reference": "skeleton_0"
+    },
+    "spark_0": {
+      "cell": 40,
+      "detail": "Single white four point pixel spark, preserve center at x452 y452. Subtly refine tips with gray facets."
+    },
+    "spark_1": {
+      "cell": 40,
+      "detail": "Eight disconnected radiating light rays around hollow magenta center exactly as in the FIRST frame. Keep corner sparks.",
+      "reference": "spark_0"
+    },
+    "spark_2": {
+      "cell": 40,
+      "detail": "Fading sprite. Four separate light gray corner motes and four separate dark gray motes around empty center. Exact disconnected layout and size from first image.",
+      "reference": "spark_0"
+    },
+    "t_back_0": {
+      "cell": 40,
+      "detail": "Seamless wall with two courses, one large brick above two half-bricks. TINY corner nicks only; ONLY #555555 faces and black mortar. Keep border and every mortar joint exactly in place."
+    },
+    "t_brick_0": {
+      "cell": 40,
+      "detail": "Seamless tile with two courses, one large brick above two half bricks. Mortar joints at the same positions. Small corner chips, narrow highlights on top edge, lower edge shade."
+    },
+    "t_brick_top_0": {
+      "cell": 40,
+      "detail": "Seamless castle floor tile with solid white bright top edge across. Exactly two courses of bricks, one full above two halves. Subtle beveled chips and bottom-edge shadows. Keep mortar in place."
+    },
+    "t_ledge_0": {
+      "cell": 40,
+      "detail": "Horizontal wood ledge at TOP occupying upper 37%, with two dark metal brackets. Wood grain and metal bright studs. Preserve identical platform height."
+    },
+    "t_pillar_0": {
+      "cell": 40,
+      "detail": "Vertically tileable stone pillar with vertical fluted grooves, bright center and dark outer grooves. No cap or plinth. Preserve shading bands."
+    },
+    "t_spikes_0": {
+      "cell": 40,
+      "detail": "Exactly two right leaning triangular upward steel spikes, bright left face and side facets, flat metal base. Tips touch top at x450 and x930."
+    },
+    "t_window_0": {
+      "cell": 14,
+      "detail": "Arched four-pane window, black thick central cross mullions. Delicate lattice and diagonal light reflections on upper panes, dark lower panes. Keep exact arch."
+    }
+  }
+}
