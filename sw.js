@@ -1,5 +1,5 @@
 // オフラインで遊べるようにファイルをキャッシュ。更新したら VERSION と index.html の #ver を上げる
-const VERSION = "mk-v10-prototype-hd";
+const VERSION = "mk-v11-title-moon";
 const FILES = ["./", "index.html", "manifest.webmanifest", "js/sprites.js", "js/audio.js", "js/level.js", "js/game.js",
   "icons/icon-192.png", "icons/icon-512.png", "assets/overrides.json",
   "assets/bat.png",

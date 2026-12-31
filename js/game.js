@@ -627,13 +627,13 @@
     ctx.restore();
   }
 
-  function drawBackdrop(oy) {
+  function drawBackdrop(oy, moon) {
     const P = pal();
     ctx.fillStyle = P[3]; ctx.fillRect(0, oy, W, 128);
     ctx.fillStyle = P[2];
     for (const [sx, sy] of STARS) { const x = ((sx - Math.floor(cam * 0.03)) % 220 + 220) % 220; if (x < W && (frame + sx) % 140 > 4) ctx.fillRect(x, oy + sy, 1, 1); }
     // 月
-    const mx = 118 - Math.floor(cam * 0.04), my = oy + 26;
+    const mx = moon ? moon[0] : 118 - Math.floor(cam * 0.04), my = moon ? moon[1] : oy + 26;
     if (K === 3) return drawLandscape(mx, my, oy, P);
     ctx.fillStyle = P[0];
     for (let y = -12; y <= 12; y++) { const w = Math.floor(Math.sqrt(144 - y * y)); ctx.fillRect(mx - w, my + y, w * 2, 1); }
@@ -801,7 +801,7 @@
 
   function drawTitle() {
     cam = frame >> 1;
-    drawBackdrop(HUD - 8);
+    drawBackdrop(HUD - 8, [141, 58]); // 月は題字と重ならない KEEP の右横に置く
     const P = pal();
     ctx.fillStyle = P[3]; ctx.fillRect(0, 0, W, 10); ctx.fillRect(0, 134, W, 10);
     function titleText(label, y, shade, size = 1) {
